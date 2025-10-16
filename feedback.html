@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avis - Stepln</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        /* Navigation cohérente */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--gradient);
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Contenu principal */
+        .feedback-container {
+            max-width: 1200px;
+            margin: 6rem auto 2rem;
+            padding: 2rem;
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 1.5rem;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .review-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+            transition: height 0.3s ease;
+        }
+
+        .review-card:hover::after {
+            height: 100%;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin: 1rem 0;
+            font-size: 1.2rem;
+        }
+
+        .review-content {
+            margin: 1rem 0;
+            color: #64748b;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* Formulaire d'avis */
+        .review-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .rating-input {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .rating-star {
+            font-size: 2rem;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .rating-star.active {
+            color: var(--accent);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            resize: vertical;
+            min-height: 150px;
+            font-family: inherit;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            background: var(--gradient);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--gradient);
+                width: 100%;
+                max-width: 300px;
+                padding: 2rem;
+                transition: right 0.3s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .feedback-container {
+                margin-top: 5rem;
+                padding: 1rem;
+            }
+
+            .review-form {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-rocket"></i> StepLn
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="details.html"><i class="fas fa-info-circle"></i> Détails</a></li>
+            <li><a href="listings.html"><i class="fas fa-briefcase"></i> Offres</a></li>
+            <li><a href="feedback.html" class="active"><i class="fas fa-comment-dots"></i> Feedback</a></li>
+            <li><a href="profil.html"><i class="fas fa-user"></i> Profil</a></li>
+        </ul>
+        <button class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <div class="feedback-container">
+        <div class="reviews-header">
+            <h1><i class="fas fa-comments"></i> Avis des utilisateurs</h1>
+            <p>Note moyenne : 4.7/5 sur 128 avis</p>
+        </div>
+
+        <div class="review-grid">
+            <!-- Avis exemple -->
+            <div class="review-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <div class="review-content">
+                    "Plateforme intuitive avec de nombreuses opportunités. Le suivi des candidatures est particulièrement utile !"
+                </div>
+                <div class="review-author">
+                    <div class="author-avatar">JD</div>
+                    <div>
+                        <h4>Lina</h4>
+                        <small>Étudiante en Informatique</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plus d'avis... -->
+        </div>
+
+        <form class="review-form" id="feedbackForm">
+            <h2><i class="fas fa-edit"></i> Donnez votre avis</h2>
+            
+            <div class="rating-input" id="ratingStars">
+                <i class="far fa-star rating-star" data-value="1"></i>
+                <i class="far fa-star rating-star" data-value="2"></i>
+                <i class="far fa-star rating-star" data-value="3"></i>
+                <i class="far fa-star rating-star" data-value="4"></i>
+                <i class="far fa-star rating-star" data-value="5"></i>
+            </div>
+
+            <textarea 
+                placeholder="Décrivez votre expérience..." 
+                id="reviewText"
+                maxlength="500"
+            ></textarea>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <small id="charCount">500 caractères restants</small>
+                <button type="submit" class="btn">
+                    <i class="fas fa-paper-plane"></i> Publier
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Menu mobile
+        document.querySelector('.menu-toggle').addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Gestion des étoiles
+        const stars = document.querySelectorAll('.rating-star');
+        let currentRating = 0;
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const value = parseInt(star.dataset.value);
+                currentRating = value;
+                
+                stars.forEach((s, index) => {
+                    s.classList.remove('active', 'fas', 'far');
+                    s.classList.add(index < value ? 'fas' : 'far');
+                    if(index < value) s.classList.add('active');
+                });
+            });
+        });
+
+        // Compteur de caractères
+        const textarea = document.getElementById('reviewText');
+        const charCount = document.getElementById('charCount');
+
+        textarea.addEventListener('input', () => {
+            const remaining = 500 - textarea.value.length;
+            charCount.textContent = `${remaining} caractères restants`;
+            charCount.style.color = remaining < 50 ? '#ef4444' : '#64748b';
+        });
+
+        // Gestion du formulaire
+        document.getElementById('feedbackForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if(currentRating === 0) {
+                Swal.fire('Erreur', 'Veuillez sélectionner une note', 'error');
+                return;
+            }
+
+            Swal.fire({
+                title: 'Merci pour votre avis!',
+                text: 'Votre commentaire sera examiné sous 24h',
+                icon: 'success',
+                confirmButtonColor: '#2563eb'
+            }).then(() => {
+                e.target.reset();
+                stars.forEach(star => {
+                    star.classList.remove('fas', 'active');
+                    star.classList.add('far');
+                });
+                currentRating = 0;
+            });
+        });
+
+        // Animation au défilement
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.review-card, .review-form').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(30px)';
+            observer.observe(el);
+        });
+    </script>
+    
+    <!-- Ajouter SweetAlert2 pour les notifications -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

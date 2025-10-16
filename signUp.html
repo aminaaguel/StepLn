@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - StepLn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e40af;
+            --secondary: #f59e0b;
+            --secondary-light: #fbbf24;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --error: #ef4444;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius: 0.75rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: var(--transition);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), 
+                        url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--gradient);
+            color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links .btn {
+            margin: 0;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .registration-container {
+            max-width: 800px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-header {
+            padding: 2rem;
+            text-align: center;
+            background: var(--gradient);
+            color: white;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        /* Role Selector */
+        .role-selector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .role-card {
+            padding: 2rem;
+            border-radius: var(--radius);
+            background: white;
+            cursor: pointer;
+            text-align: center;
+            border: 2px solid var(--light-gray);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-card:hover, .role-card.active {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .role-card.active {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .role-card.active::before {
+            transform: scaleX(1);
+        }
+
+        .role-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .role-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .role-card p {
+            color: var(--gray);
+        }
+
+        /* Forms */
+        .form-section {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .form-header h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--gray);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .form-label.required::after {
+            content: '*';
+            color: var(--error);
+            margin-left: 0.25rem;
+        }
+
+        .form-input {
+            padding: 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+
+        textarea.form-input {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        select.form-input {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%232563eb' viewBox='0 0 16 16'%3E%3Cpath d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 14px;
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed var(--light-gray);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            background: rgba(226, 232, 240, 0.2);
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .file-upload i {
+            font-size: 2.5rem;
+            color: var(--gray);
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .file-upload .file-text {
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+        }
+
+        .file-upload .file-hint {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        .file-input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* Utility classes */
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mb-4 { margin-bottom: 2rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-4 { margin-top: 2rem; }
+        .text-center { text-align: center; }
+        .text-primary { color: var(--primary); }
+        .text-secondary { color: var(--secondary); }
+        .text-gray { color: var(--gray); }
+        .text-sm { font-size: 0.875rem; }
+        .text-lg { font-size: 1.25rem; }
+        .text-xl { font-size: 1.5rem; }
+        .font-bold { font-weight: 700; }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            background: white;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            border-left: 4px solid var(--success);
+        }
+        
+        .notification.error {
+            border-left: 4px solid var(--error);
+        }
+        
+        .notification i {
+            font-size: 1.5rem;
+        }
+        
+        .notification.success i {
+            color: var(--success);
+        }
+        
+        .notification.error i {
+            color: var(--error);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .registration-container {
+                padding: 1rem;
+            }
+            
+            .role-selector {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🚀</span> StepLn
+        </a>
+        
+        <div class="nav-links">
+            
+            <a href="#features">Fonctionnalités</a>
+            <a href="#about">À propos</a>
+            <a href="login.html" class="btn btn-secondary">Connexion</a>
+        </div>
+        
+        <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="registration-container fade-in">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="text-xl font-bold">
+                        <span class="logo-icon">🚀</span> Rejoignez StepLn
+                    </h2>
+                    <p class="text-gray">Créez votre compte en quelques étapes</p>
+                </div>
+                
+                <div class="card-body">
+                    <div class="role-selector">
+                        <div class="role-card active" data-role="student">
+                            <i class="fas fa-user-graduate"></i>
+                            <h3>Étudiant</h3>
+                            <p>Je cherche un stage</p>
+                        </div>
+                        
+                        <div class="role-card" data-role="entreprise">
+                            <i class="fas fa-building"></i>
+                            <h3>Entreprise</h3>
+                            <p>Je propose des stages</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Student Form -->
+                    <form class="form-section active" id="studentForm">
+                        <div class="form-header">
+                            <i class="fas fa-user-graduate"></i>
+                            <h3>Créer mon profil étudiant</h3>
+                            <p>Remplissez les informations ci-dessous pour commencer</p>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label required">Nom complet</label>
+                                <input type="text" class="form-input" placeholder="exemple" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Email universitaire</label>
+                                <input type="email" class="form-input" placeholder="exemple.exemple@universite.tn" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Téléphone</label>
+                                <input type="tel" class="form-input" placeholder="12 34 56 78">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Université</label>
+                                <input type="text" class="form-input" placeholder="Université ........" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Domaine d'études</label>
+                                <select class="form-input" required>
+                                    <option value="">Sélectionnez votre domaine</option>
+                                    <option>Informatique</option>
+                                    <option>Marketing</option>
+                                    <option>Ingénierie</option>
+                                    <option>Design</option>
+                                    <option>Finance</option>
+                                    <option>Santé</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Niveau d'études</label>
+                                <select class="form-input" required>
+                                    <option value="">Sélectionnez votre niveau</option>
+                                    <option>Licence 1</option>
+                                    <option>Licence 2</option>
+                                    <option>Licence 3</option>
+                                    <option>Master 1</option>
+                                    <option>Master 2</option>
+                                    <option>Doctorat</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Compétences</label>
+                                <input type="text" class="form-input" placeholder="JavaScript, Photoshop, Gestion de projet...">
+                                <p class="text-sm text-gray">Séparez les compétences par des virgules</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Disponibilité</label>
+                                <select class="form-input" required>
+                                    <option value="">Sélectionnez votre disponibilité</option>
+                                    <option>Stage à temps plein</option>
+                                    <option>Stage à temps partiel</option>
+                                    <option>Alternance</option>
+                                    <option>Projet de fin d'études</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">CV</label>
+                                <div class="file-upload">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <div class="file-text">Télécharger votre CV</div>
+                                    <div class="file-hint">Formats: PDF, DOCX • Taille max: 5MB</div>
+                                    <input type="file" class="file-input" accept=".pdf,.doc,.docx">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Lettre de motivation</label>
+                                <div class="file-upload">
+                                    <i class="fas fa-file-alt"></i>
+                                    <div class="file-text">Télécharger votre lettre</div>
+                                    <div class="file-hint">Formats: PDF, DOCX • Taille max: 5MB</div>
+                                    <input type="file" class="file-input" accept=".pdf,.doc,.docx">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <label class="form-label required">À propos de moi</label>
+                            <textarea class="form-input" placeholder="Décrivez vos intérêts, vos aspirations professionnelles, vos expériences..."></textarea>
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="terms" required class="mr-2">
+                                <label for="terms" class="text-sm">J'accepte les <a href="#" class="text-primary">conditions d'utilisation</a> et la <a href="#" class="text-primary">politique de confidentialité</a></label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="newsletter" class="mr-2">
+                                <label for="newsletter" class="text-sm">Je souhaite recevoir des offres de stage par email</label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-rocket mr-2"></i> Créer mon compte étudiant
+                        </button>
+                        
+                        <div class="text-center mt-4">
+                            <p class="text-gray">Vous avez déjà un compte ? <a href="login.html" class="text-primary">Connectez-vous</a></p>
+                        </div>
+                    </form>
+                    
+                    <!-- Company Form -->
+                    <form class="form-section" id="companyForm">
+                        <div class="form-header">
+                            <i class="fas fa-building"></i>
+                            <h3>Enregistrer mon entreprise</h3>
+                            <p>Créez votre profil entreprise pour publier des offres de stage</p>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label required">Nom de l'entreprise</label>
+                                <input type="text" class="form-input" placeholder="Ex: Tech Solutions SARL" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Secteur d'activité</label>
+                                <select class="form-input" required>
+                                    <option value="">Sélectionnez votre secteur</option>
+                                    <option>Technologie</option>
+                                    <option>Finance</option>
+                                    <option>Santé</option>
+                                    <option>Éducation</option>
+                                    <option>Commerce</option>
+                                    <option>Industrie</option>
+                                    <option>Services</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Taille de l'entreprise</label>
+                                <select class="form-input" required>
+                                    <option value="">Sélectionnez la taille</option>
+                                    <option>Startup (1-10 employés)</option>
+                                    <option>PME (11-50 employés)</option>
+                                    <option>ETI (51-250 employés)</option>
+                                    <option>Grande entreprise (250+ employés)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Site web</label>
+                                <input type="url" class="form-input" placeholder="https://www.example.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Personne à contacter</label>
+                                <input type="text" class="form-input" placeholder="Marie Dubois" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Fonction</label>
+                                <input type="text" class="form-input" placeholder="Responsable RH" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Email de contact</label>
+                                <input type="email" class="form-input" placeholder="contact@entreprise.fr" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Téléphone</label>
+                                <input type="tel" class="form-input" placeholder="01 23 45 67 89">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Adresse</label>
+                                <input type="text" class="form-input" placeholder="123 Rue de l'Innovation">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Ville</label>
+                                <input type="text" class="form-input" placeholder="Paris">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Code postal</label>
+                                <input type="text" class="form-input" placeholder="75000">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">Logo</label>
+                                <div class="file-upload">
+                                    <i class="fas fa-image"></i>
+                                    <div class="file-text">Télécharger votre logo</div>
+                                    <div class="file-hint">Formats: JPG, PNG, SVG • Taille max: 2MB</div>
+                                    <input type="file" class="file-input" accept="image/*">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <label class="form-label required">Description de l'entreprise</label>
+                            <textarea class="form-input" placeholder="Présentez votre entreprise, vos valeurs, votre mission..."></textarea>
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <label class="form-label">Spécificités (facultatif)</label>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2"> Accueil de stagiaires handicapés
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2"> Télétravail possible
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2"> International
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="terms2" required class="mr-2">
+                                <label for="terms2" class="text-sm">J'accepte les <a href="#" class="text-primary">conditions d'utilisation</a> et la <a href="#" class="text-primary">politique de confidentialité</a></label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="newsletter2" class="mr-2">
+                                <label for="newsletter2" class="text-sm">Je souhaite recevoir des candidatures par email</label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-check-circle mr-2"></i> Enregistrer mon entreprise
+                        </button>
+                        
+                        <div class="text-center mt-4">
+                            <p class="text-gray">Vous avez déjà un compte ? <a href="login.html" class="text-primary">Connectez-vous</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#">Conditions d'utilisation</a>
+            <a href="#">Politique de confidentialité</a>
+            <a href="#">Support</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="copyright">
+            &copy; 2023 StepLn. Tous droits réservés.
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div class="notification">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <div class="font-bold">Succès!</div>
+            <div class="notification-message">Votre inscription a été effectuée</div>
+        </div>
+    </div>
+
+    <script>
+        // Role selection
+        document.querySelectorAll('.role-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const role = this.dataset.role;
+                const formId = role === 'student' ? 'studentForm' : 'companyForm';
+                
+                // Update active state
+                document.querySelectorAll('.role-card').forEach(c => {
+                    c.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Show corresponding form
+                document.querySelectorAll('.form-section').forEach(form => {
+                    form.classList.remove('active');
+                });
+                document.getElementById(formId).classList.add('active');
+            });
+        });
+
+        // File upload feedback
+        document.querySelectorAll('.file-upload').forEach(uploadZone => {
+            const input = uploadZone.querySelector('.file-input');
+            
+            uploadZone.addEventListener('dragover', e => {
+                e.preventDefault();
+                uploadZone.style.borderColor = 'var(--primary)';
+                uploadZone.style.backgroundColor = 'rgba(37, 99, 235, 0.05)';
+            });
+            
+            uploadZone.addEventListener('dragleave', () => {
+                uploadZone.style.borderColor = 'var(--light-gray)';
+                uploadZone.style.backgroundColor = '';
+            });
+            
+            uploadZone.addEventListener('drop', e => {
+                e.preventDefault();
+                uploadZone.style.borderColor = 'var(--success)';
+                uploadZone.style.backgroundColor = 'rgba(16, 185, 129, 0.05)';
+                
+                // Show file name
+                if (e.dataTransfer.files.length > 0) {
+                    const fileName = e.dataTransfer.files[0].name;
+                    uploadZone.innerHTML = `<i class="fas fa-check-circle" style="color:var(--success)"></i>
+                                           <div class="file-text">${fileName}</div>
+                                           <div class="file-hint">Fichier prêt à être uploadé</div>
+                                           ${input.outerHTML}`;
+                }
+            });
+            
+            input.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    uploadZone.style.borderColor = 'var(--success)';
+                    uploadZone.style.backgroundColor = 'rgba(16, 185, 129, 0.05)';
+                    const fileName = this.files[0].name;
+                    uploadZone.innerHTML = `<i class="fas fa-check-circle" style="color:var(--success)"></i>
+                                           <div class="file-text">${fileName}</div>
+                                           <div class="file-hint">Fichier prêt à être uploadé</div>
+                                           ${input.outerHTML}`;
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                // Show loading state
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Traitement en cours...';
+                submitBtn.disabled = true;
+                
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Show notification
+                const notification = document.querySelector('.notification');
+                notification.classList.add('success', 'show');
+                notification.querySelector('.notification-message').textContent = 
+                    'Votre compte a été créé avec succès';
+                
+                // Hide notification after 3 seconds and redirect
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Redirect to login page
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 500);
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>

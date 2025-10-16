@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de l'offre - InternConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        /* Navigation cohérente */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--gradient);
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Contenu détaillé */
+        .detail-container {
+            max-width: 1200px;
+            margin: 6rem auto 2rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .company-header {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--gradient);
+            border-radius: 1.5rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .company-header::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent 50%, rgba(0,0,0,0.1));
+        }
+
+        .company-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 1rem;
+            object-fit: cover;
+            border: 3px solid white;
+            z-index: 1;
+        }
+
+        .company-info {
+            z-index: 1;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .detail-card {
+            padding: 2rem;
+            background: var(--light);
+            border-radius: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .detail-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+        }
+
+        .apply-section {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(37, 99, 235, 0.05);
+            border-radius: 1.5rem;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            background: var(--gradient);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .company-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--gradient);
+                width: 100%;
+                max-width: 300px;
+                padding: 2rem;
+                transition: right 0.3s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .detail-container {
+                margin-top: 5rem;
+                padding: 1rem;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-rocket"></i> StepLn
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="details.html" class="active"><i class="fas fa-info-circle"></i> Détails</a></li>
+            <li><a href="listings.html"><i class="fas fa-briefcase"></i> Offres</a></li>
+            <li><a href="feedback.html"><i class="fas fa-comment-dots"></i> Feedback</a></li>
+            <li><a href="profil.html"><i class="fas fa-user"></i> Profil</a></li>
+        </ul>
+        <button class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <div class="detail-container">
+        <div class="company-header">
+            <img src="https://source.unsplash.com/400x400/?logo" alt="Logo entreprise" class="company-logo">
+            <div class="company-info">
+                <h1>Développeur Fullstack</h1>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <span>4.8/5 (128 avis)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-card">
+                <h2>📋 Description du poste</h2>
+                <p>Nous recherchons un développeur fullstack passionné pour rejoindre notre équipe technique...</p>
+            </div>
+
+            <div class="detail-card">
+                <h2>🎯 Exigences</h2>
+                <ul>
+                    <li>Maîtrise de JavaScript/TypeScript</li>
+                    <li>Expérience avec React et Node.js</li>
+                    <li>Connaissance des bases de données SQL</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-item">
+                <div class="detail-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                    <h3>Localisation</h3>
+                    <p>Mahdia, Tunisie (Télétravail partiel possible)</p>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <h3>Type de contrat</h3>
+                    <p>Temps plein - 6 mois</p>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-icon">
+                    <i class="fas fa-euro-sign"></i>
+                </div>
+                <div>
+                    <h3>Rémunération</h3>
+                    <p>1500TND/mois + avantages</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="apply-section">
+            <button class="btn" id="applyBtn">
+                <i class="fas fa-file-upload"></i> Postuler maintenant
+            </button>
+            <p style="margin-top: 1rem; color: #64748b;">
+                ⏳ Offre expire dans 3 jours
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Menu mobile
+        document.querySelector('.menu-toggle').addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Gestion de la postulation
+        document.getElementById('applyBtn').addEventListener('click', () => {
+            Swal.fire({
+                title: 'Postuler à cette offre?',
+                text: 'Veuillez vérifier votre CV avant soumission',
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonColor: '#2563eb',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Confirmer'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire('Envoyé!', 'Votre candidature a été soumise.', 'success');
+                }
+            });
+        });
+
+        // Animation au défilement
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.detail-card, .detail-item').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(30px)';
+            observer.observe(el);
+        });
+    </script>
+    
+    <!-- Ajouter SweetAlert2 pour les notifications -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

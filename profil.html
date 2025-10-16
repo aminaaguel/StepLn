@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - StepLn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4CAF50;
+            --warning: #ff9800;
+            --error: #f44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .profile-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            display: block;
+            border: 3px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-info {
+            text-align: center;
+        }
+
+        .profile-info h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .profile-info p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0 auto;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .application-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .application-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .status.en-attente { background: var(--warning); color: white; }
+        .status.acceptee { background: var(--success); color: white; }
+        .status.refusee { background: var(--error); color: white; }
+
+        .progress-bar {
+            height: 6px;
+            background: #eee;
+            border-radius: 3px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 65%;
+            transition: width 0.5s ease;
+        }
+
+        .application-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .company-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Stepln</div>
+        <div class="nav-links">
+            <a href="#"><i class="fas fa-user"></i></a>
+            <a href="#"><i class="fas fa-bell"></i></a>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <aside class="sidebar">
+            <img src="avatar.jpg" alt="Avatar" class="avatar">
+            <div class="profile-info">
+                <h3>Ami</h3>
+                <p>Étudiante en Informatique</p>
+                <p><i class="fas fa-map-marker-alt"></i> Tunis, Tunisie</p>
+                <button class="btn" onclick="toggleEdit()"><i class="fas fa-edit"></i> Modifier le profil</button>
+            </div>
+        </aside>
+
+        <main>
+            <div class="application-card">
+                <div class="status en-attente">En attente</div>
+                <h4><i class="fas fa-briefcase"></i> Développeur Frontend</h4>
+                <div class="progress-bar">
+                    <div class="progress"></div>
+                </div>
+                <div class="application-details">
+                    <div>
+                        <p><strong>Google France</strong></p>
+                        <p><i class="fas fa-calendar-alt"></i> Postulé le 15/03/2024</p>
+                    </div>
+                    <img src="google-logo.png" alt="Google" class="company-logo">
+                </div>
+            </div>
+
+            <div class="application-card">
+                <div class="status acceptee">Acceptée</div>
+                <h4><i class="fas fa-briefcase"></i> Data Analyst</h4>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 100%"></div>
+                </div>
+                <div class="application-details">
+                    <div>
+                        <p><strong>Amazon Web Services</strong></p>
+                        <p><i class="fas fa-calendar-alt"></i> Postulé le 10/03/2024</p>
+                    </div>
+                    <img src="aws-logo.png" alt="AWS" class="company-logo">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function toggleEdit() {
+            const profileInfo = document.querySelector('.profile-info');
+            const isEditing = profileInfo.classList.toggle('editing-mode');
+            
+            if(isEditing) {
+                const elementsToEdit = {
+                    name: profileInfo.querySelector('h3').innerText,
+                    title: profileInfo.querySelectorAll('p')[0].innerText,
+                    location: profileInfo.querySelectorAll('p')[1].innerText
+                };
+
+                profileInfo.innerHTML = `
+                    <div class="edit-form">
+                        <input type="text" value="${elementsToEdit.name}" class="edit-input">
+                        <input type="text" value="${elementsToEdit.title}" class="edit-input">
+                        <input type="text" value="${elementsToEdit.location}" class="edit-input">
+                        <button class="btn" onclick="saveChanges()"><i class="fas fa-save"></i> Sauvegarder</button>
+                        <button class="btn cancel-btn" onclick="toggleEdit()"><i class="fas fa-times"></i> Annuler</button>
+                    </div>
+                `;
+            }
+        }
+
+        function saveChanges() {
+            const inputs = document.querySelectorAll('.edit-input');
+            const profileInfo = document.querySelector('.profile-info');
+            
+            profileInfo.innerHTML = `
+                <h3>${inputs[0].value}</h3>
+                <p>${inputs[1].value}</p>
+                <p><i class="fas fa-map-marker-alt"></i> ${inputs[2].value}</p>
+                <button class="btn" onclick="toggleEdit()"><i class="fas fa-edit"></i> Modifier le profil</button>
+            `;
+        }
+
+        // Animation au défilement
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.application-card').forEach((el) => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.4s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
